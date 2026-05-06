@@ -1,0 +1,177 @@
+/* 结算页样式 - 深色主题 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 40rpx;
+}
+
+/* 胜利阵营标题 */
+.winner-section {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.winner-title {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 0 20rpx rgba(255, 215, 0, 0.6),
+               0 0 40rpx rgba(255, 215, 0, 0.4),
+               0 0 60rpx rgba(255, 215, 0, 0.2);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.wolf-winner {
+  color: #ff4757;
+  text-shadow: 0 0 20rpx rgba(255, 71, 87, 0.6),
+               0 0 40rpx rgba(255, 71, 87, 0.4),
+               0 0 60rpx rgba(255, 71, 87, 0.2);
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 统计区域 */
+.stats-section {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 60rpx;
+  padding: 30rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 28rpx;
+  color: #a0a0a0;
+  margin-bottom: 10rpx;
+}
+
+.stat-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* 玩家列表区域 */
+.players-section {
+  margin-bottom: 60rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.player-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  border-left: 6rpx solid;
+}
+
+.wolf-card {
+  border-left-color: #ff4757;
+  background: linear-gradient(90deg, rgba(255, 71, 87, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+.good-card {
+  border-left-color: #3742fa;
+  background: linear-gradient(90deg, rgba(55, 66, 250, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+.player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.seat-no {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.player-status {
+  font-size: 26rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.1);
+  color: #a0a0a0;
+}
+
+.player-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-nickname {
+  font-size: 30rpx;
+  color: #e0e0e0;
+}
+
+.role-info {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.role-emoji {
+  font-size: 36rpx;
+}
+
+.role-name {
+  font-size: 28rpx;
+  color: #b0b0b0;
+}
+
+/* 按钮区域 */
+.button-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding-top: 20rpx;
+}
+
+.btn {
+  height: 90rpx;
+  line-height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}

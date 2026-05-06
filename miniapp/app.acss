@@ -1,0 +1,122 @@
+/* 全局样式 - 狼人杀法官 */
+page {
+  background-color: #0F0E1A;
+  color: #F5F2E8;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  min-height: 100vh;
+}
+
+/* 主题色变量通过 class 复用 */
+.bg-primary { background-color: #0F0E1A; }
+.bg-card { background-color: #1B1733; }
+.bg-highlight { background-color: #2A2348; }
+.color-gold { color: #E8C16A; }
+.color-purple { color: #7B5BD6; }
+.color-red { color: #D9434E; }
+.color-blue { color: #5BA3E0; }
+.color-green { color: #4CC38A; }
+.color-muted { color: #A8A2BD; }
+.color-dim { color: #6E6885; }
+
+/* 通用按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #E8C16A, #D4A748);
+  color: #1A1530;
+  border: none;
+  border-radius: 24rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+}
+
+.btn-primary-disabled {
+  background: #3A3555;
+  color: #6E6885;
+  border: none;
+  border-radius: 24rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  text-align: center;
+  width: 100%;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #E8C16A;
+  border: 2rpx solid #E8C16A;
+  border-radius: 24rpx;
+  height: 88rpx;
+  line-height: 84rpx;
+  font-size: 32rpx;
+  text-align: center;
+  width: 100%;
+}
+
+.btn-danger {
+  background: #D9434E;
+  color: #F5F2E8;
+  border: none;
+  border-radius: 24rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  text-align: center;
+  width: 100%;
+}
+
+.btn-small {
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  padding: 0 32rpx;
+  width: auto;
+  display: inline-block;
+}
+
+/* 通用卡片 */
+.card {
+  background-color: #1B1733;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.4);
+}
+
+.card-highlight {
+  border: 2rpx solid #7B5BD6;
+}
+
+/* 通用间距 */
+.container {
+  padding: 32rpx;
+}
+
+.mt-sm { margin-top: 16rpx; }
+.mt-md { margin-top: 32rpx; }
+.mt-lg { margin-top: 48rpx; }
+.mb-sm { margin-bottom: 16rpx; }
+.mb-md { margin-bottom: 32rpx; }
+
+/* 文字 */
+.text-h1 { font-size: 56rpx; font-weight: 800; }
+.text-h2 { font-size: 40rpx; font-weight: 700; }
+.text-h3 { font-size: 32rpx; font-weight: 600; }
+.text-body { font-size: 28rpx; }
+.text-caption { font-size: 24rpx; }
+.text-center { text-align: center; }
+
+/* flex */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-center { align-items: center; justify-content: center; }
+.flex-between { justify-content: space-between; }
+.flex-around { justify-content: space-around; }
+.align-center { align-items: center; }
+.flex-1 { flex: 1; }

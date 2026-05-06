@@ -1,0 +1,64 @@
+<!-- 房间大厅页面 -->
+<view class="container">
+  <!-- 顶部房间号区域 -->
+  <view class="room-header">
+    <text class="room-code-label">房间号</text>
+    <view class="room-code-box">
+      <text class="room-code">{{roomCode}}</text>
+      <button class="copy-btn" onTap="onCopyCode">复制</button>
+    </view>
+  </view>
+
+  <!-- 牌型信息 -->
+  <view class="card-info" a:if="{{room}}">
+    <text class="template-name">{{room.templateName}}</text>
+    <text class="camp-ratio">{{room.campRatio}}</text>
+  </view>
+
+  <!-- 座位区（圆桌布局） -->
+  <view class="seats-container">
+    <view class="seats-grid">
+      <view 
+        class="seat-item {{item.playerId === myPlayerId ? 'my-seat' : ''}} {{item.playerId ? 'occupied' : 'empty'}}"
+        a:for="{{seats}}" 
+        a:key="index"
+      >
+        <view class="seat-number">{{item.seatNumber}}</view>
+        <view class="seat-avatar" a:if="{{item.playerId}}">
+          <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+        </view>
+        <view class="seat-empty" a:else>
+          <text class="empty-icon">+</text>
+        </view>
+        <text class="seat-nickname" a:if="{{item.nickname}}">{{item.nickname}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 玩家计数 -->
+  <view class="player-count">
+    <text>已入座：{{playerCount}}/{{totalSeats}}</text>
+  </view>
+
+  <!-- 房主操作区 -->
+  <view class="host-actions" a:if="{{isHost}}">
+    <button class="action-btn shuffle-btn" onTap="onShuffleSeats">打乱座次</button>
+    <button 
+      class="action-btn start-btn {{canStart ? '' : 'disabled'}}" 
+      onTap="{{canStart ? onStartGame : null}}"
+      disabled="{{!canStart}}"
+    >
+      开始游戏
+    </button>
+  </view>
+
+  <!-- 玩家操作区 -->
+  <view class="player-actions" a:if="{{!isHost}}">
+    <button class="action-btn leave-btn" onTap="onLeaveRoom">退出房间</button>
+  </view>
+
+  <!-- 底部分享区 -->
+  <view class="share-section">
+    <button class="share-btn" onTap="onCopyCode">复制房间码分享</button>
+  </view>
+</view>

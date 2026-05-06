@@ -1,0 +1,42 @@
+<view class="container">
+  <!-- 人数选择器 -->
+  <view class="player-selector">
+    <text class="selector-label">游戏人数</text>
+    <view class="stepper">
+      <view class="stepper-btn" onTap="onDecreasePlayer">-</view>
+      <text class="stepper-value">{{playerCount}}</text>
+      <view class="stepper-btn" onTap="onIncreasePlayer">+</view>
+    </view>
+  </view>
+
+  <!-- 推荐牌型列表 -->
+  <view class="template-section">
+    <text class="section-title">推荐牌型</text>
+    <view class="template-list">
+      <view 
+        a:for="{{filteredTemplates}}" 
+        a:key="id"
+        class="template-card {{selectedTemplateId === item.id ? 'selected' : ''}}"
+        onTap="onSelectTemplate"
+        data-id="{{item.id}}"
+      >
+        <view class="card-header">
+          <text class="template-name">{{item.name}}</text>
+          <text a:if="{{item.recommended}}" class="recommended-tag">推荐</text>
+        </view>
+        <text class="role-desc">{{item.roleDesc}}</text>
+        <view class="card-footer">
+          <view class="difficulty">
+            <text class="difficulty-label">难度：</text>
+            <text a:for="{{item.difficulty}}" a:key="index" class="star">★</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部创建房间按钮 -->
+  <view class="bottom-action">
+    <button class="create-btn" onTap="onCreateRoom">创建房间</button>
+  </view>
+</view>

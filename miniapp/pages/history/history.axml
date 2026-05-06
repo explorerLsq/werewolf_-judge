@@ -1,0 +1,43 @@
+<!-- 历史对局页模板 -->
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading" a:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 对局列表 -->
+  <view class="games-list" a:else>
+    <view 
+      class="game-card" 
+      a:for="{{games}}" 
+      a:key="id"
+      onTap="onViewDetail"
+      data-room-code="{{item.roomCode}}"
+    >
+      <view class="game-header">
+        <text class="template-name">{{item.templateName}}</text>
+        <text class="player-count">{{item.playerCount}}人局</text>
+      </view>
+      
+      <view class="game-info">
+        <view class="info-item">
+          <text class="label">胜负</text>
+          <text class="value {{item.winner === 'good' ? 'good-win' : 'wolf-win'}}">
+            {{item.winner === 'good' ? '好人胜利' : '狼人胜利'}}
+          </text>
+        </view>
+        <view class="info-item">
+          <text class="label">时间</text>
+          <text class="value">{{item.endTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" a:if="{{games.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无对局</text>
+      <text class="empty-hint">开始你的第一局游戏吧</text>
+    </view>
+  </view>
+</view>

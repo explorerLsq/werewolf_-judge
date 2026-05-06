@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/select-card/select-card",
+    "pages/room/room",
+    "pages/game/game",
+    "pages/result/result",
+    "pages/history/history"
+  ],
+  "window": {
+    "defaultTitle": "狼人杀法官",
+    "titleBarColor": "#1B1733",
+    "backgroundColor": "#0F0E1A",
+    "textColor": "#F5F2E8"
+  }
+}

@@ -1,0 +1,204 @@
+<!-- 顶部信息栏 -->
+<view class="header {{phase === 'night' ? 'night-mode' : 'day-mode'}}">
+  <view class="phase-info">
+    <text class="day-count">{{phase === 'night' ? '第' + dayCount + '夜' : '第' + dayCount + '天'}}</text>
+    <text class="phase-name">{{currentRoleName || phaseText}}</text>
+  </view>
+</view>
+
+<!-- 夜晚阶段 -->
+<view a:if="{{phase === 'night'}}" class="night-container">
+  <!-- 法官视角 -->
+  <block a:if="{{isHost}}">
+    <view class="host-panel">
+      <view class="current-role">
+        <text class="role-emoji">{{currentRoleEmoji}}</text>
+        <text class="role-name">{{currentRoleName}}</text>
+      </view>
+      
+      <view class="countdown-ring">
+        <text class="countdown-number">{{countdown}}</text>
+        <text class="countdown-unit">秒</text>
+      </view>
+      
+      <view class="progress-section">
+        <text class="section-title">操作进度</text>
+        <view class="player-progress">
+          <view a:for="{{alivePlayers}}" a:key="index" class="progress-item {{item.actionDone ? 'done' : ''}}">
+            <text>{{item.nickname}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <scroll-view class="timeline" scroll-x>
+        <view class="timeline-items">
+          <view a:for="{{nightStages}}" a:key="index" class="timeline-item {{item.completed ? 'completed' : ''}} {{item.current ? 'current' : ''}}">
+            <text class="stage-name">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      
+      <view class="control-bar">
+        <button class="btn btn-pause" onTap="onPauseTimer">{{timerPaused ? '继续' : '暂停'}}</button>
+        <button class="btn btn-add" onTap="onAddTime">+30s</button>
+        <button class="btn btn-skip" onTap="onSkipTimer">跳过</button>
+        <button class="btn btn-replay" onTap="onReplayAudio">重播</button>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 玩家视角 -->
+  <block a:if="{{!isHost}}">
+    <!-- 当前操作角色 -->
+    <block a:if="{{isMyTurn}}">
+      <view class="player-action">
+        <!-- 狼人 -->
+        <block a:if="{{myRole === 'werewolf'}}">
+          <text class="action-hint">请选择要击杀的目标</text>
+          <view class="player-grid">
+            <view a:for="{{alivePlayers}}" a:key="index" 
+                  class="player-card {{selectedTarget === item.id ? 'selected' : ''}}"
+                  onTap="onSelectTarget" data-id="{{item.id}}">
+              <image class="avatar" src="{{item.avatar}}" />
+              <text class="nickname">{{item.nickname}}</text>
+            </view>
+          </view>
+          <button class="btn-confirm" onTap="onWolfKill" disabled="{{!selectedTarget}}">确认击杀</button>
+        </block>
+        
+        <!-- 预言家 -->
+        <block a:if="{{myRole === 'seer'}}">
+          <text class="action-hint">请选择要查验的玩家</text>
+          <view class="player-grid">
+            <view a:for="{{alivePlayers}}" a:key="index" 
+                  class="player-card {{selectedTarget === item.id ? 'selected' : ''}}"
+                  onTap="onSelectTarget" data-id="{{item.id}}">
+              <image class="avatar" src="{{item.avatar}}" />
+              <text class="nickname">{{item.nickname}}</text>
+            </view>
+          </view>
+          <button class="btn-confirm" onTap="onSeerCheck" disabled="{{!selectedTarget}}">确认查验</button>
+          <view a:if="{{checkResult}}" class="check-result">
+            <text>查验结果：{{checkResult.camp === 'good' ? '好人' : '狼人'}}</text>
+          </view>
+        </block>
+        
+        <!-- 女巫 -->
+        <block a:if="{{myRole === 'witch'}}">
+          <view class="witch-info">
+            <text>今夜死亡玩家：{{nightDeaths[0] ? nightDeaths[0].nickname : '无'}}</text>
+          </view>
+          <view class="witch-actions">
+            <button class="btn-witch" onTap="onWitchSave" disabled="{{!nightDeaths.length}}">使用解药</button>
+            <button class="btn-witch" onTap="onWitchPoison">使用毒药</button>
+          </view>
+        </block>
+        
+        <!-- 守卫 -->
+        <block a:if="{{myRole === 'guard'}}">
+          <text class="action-hint">请选择要守护的玩家</text>
+          <view class="player-grid">
+            <view a:for="{{alivePlayers}}" a:key="index" 
+                  class="player-card {{selectedTarget === item.id ? 'selected' : ''}}"
+                  onTap="onSelectTarget" data-id="{{item.id}}">
+              <image class="avatar" src="{{item.avatar}}" />
+              <text class="nickname">{{item.nickname}}</text>
+            </view>
+          </view>
+          <button class="btn-confirm" onTap="onGuardProtect" disabled="{{!selectedTarget}}">确认守护</button>
+        </block>
+      </view>
+    </block>
+    
+    <!-- 非当前角色 -->
+    <block a:if="{{!isMyTurn}}">
+      <view class="wait-screen">
+        <text class="wait-text">请闭眼等待</text>
+      </view>
+    </block>
+  </block>
+</view>
+
+<!-- 白天宣布阶段 -->
+<view a:if="{{phase === 'day_announce'}}" class="announce-container">
+  <view class="announce-content">
+    <text class="announce-title">昨夜结果</text>
+    <view a:if="{{nightDeaths.length > 0}}" class="death-list">
+      <view a:for="{{nightDeaths}}" a:key="index" class="death-item">
+        <image class="avatar-small" src="{{item.avatar}}" />
+        <text>{{item.nickname}}</text>
+      </view>
+    </view>
+    <view a:else class="peace-night">
+      <text>🌙 平安夜</text>
+    </view>
+    <button a:if="{{isHost}}" class="btn-next" onTap="onAdvancePhase">进入发言</button>
+  </view>
+</view>
+
+<!-- 白天发言阶段 -->
+<view a:if="{{phase === 'day_speak'}}" class="speak-container">
+  <view class="speaker-info">
+    <text class="speaker-number">No.{{speakingPlayer.number}}</text>
+    <text class="speaker-name">{{speakingPlayer.nickname}}</text>
+  </view>
+  
+  <view class="countdown-display">
+    <text class="countdown-big">{{countdown}}</text>
+  </view>
+  
+  <view class="speak-progress">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{speakProgress}}%"></view>
+    </view>
+    <text class="progress-text">{{currentSpeakerIndex}}/{{totalSpeakers}}</text>
+  </view>
+  
+  <view class="speak-controls">
+    <button a:if="{{isMyTurn}}" class="btn-done" onTap="onSpeakDone">发言完毕</button>
+    <button a:if="{{isHost}}" class="btn-next-speaker" onTap="onAdvancePhase">下一位</button>
+  </view>
+</view>
+
+<!-- 白天投票阶段 -->
+<view a:if="{{phase === 'day_vote'}}" class="vote-container">
+  <text class="vote-hint">请投票选择你要淘汰的玩家</text>
+  
+  <view class="player-grid vote-grid">
+    <view a:for="{{alivePlayers}}" a:key="index" 
+          class="player-card {{voteTarget === item.id ? 'selected' : ''}}"
+          onTap="onSelectTarget" data-id="{{item.id}}">
+      <image class="avatar" src="{{item.avatar}}" />
+      <text class="nickname">{{item.nickname}}</text>
+      <view a:if="{{getVoteCount(item.id) > 0}}" class="vote-count">
+        <text>{{getVoteCount(item.id)}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="vote-controls">
+    <button class="btn-vote" onTap="onVote" disabled="{{!voteTarget}}">确认投票</button>
+    <button class="btn-skip-vote" onTap="onSkipVote">弃票</button>
+  </view>
+  
+  <view class="vote-countdown">
+    <text>剩余时间：{{countdown}}s</text>
+  </view>
+</view>
+
+<!-- 身份查看浮层 -->
+<view a:if="{{showIdentity}}" class="identity-overlay" onTap="onHideIdentity">
+  <view class="identity-card" catchTap="stopPropagation">
+    <text class="identity-emoji">{{myRoleInfo.emoji}}</text>
+    <text class="identity-name">{{myRoleInfo.name}}</text>
+    <text class="identity-camp">{{myRoleInfo.camp === 'good' ? '好人阵营' : '狼人阵营'}}</text>
+    <text class="identity-desc">{{myRoleInfo.desc}}</text>
+    <text class="identity-hint">松手关闭</text>
+  </view>
+</view>
+
+<!-- 长按触发身份查看 -->
+<view class="identity-trigger" 
+      onTouchStart="onShowIdentity" 
+      onTouchEnd="onHideIdentity">
+</view>
